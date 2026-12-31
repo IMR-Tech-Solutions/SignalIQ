@@ -1,0 +1,51 @@
+# Use the PostgreSQL 17 installed on this Windows machine instead of the db container.
+# Loaded together with compose.yaml through COMPOSE_FILE in .env.
+x-host-runtime: &host-runtime
+  restart: unless-stopped
+  environment:
+    DATABASE_URL: postgresql://signaliq_app:${APP_PASSWORD}@host.docker.internal:${DB_PORT:-5432}/signaliq
+  extra_hosts: ["host.docker.internal:host-gateway"]
+  logging:
+    driver: json-file
+    options: {max-size: 10m, max-file: "5"}
+services:
+  db:
+    profiles: [container-db]
+  redis:
+    restart: unless-stopped
+  migrate:
+    depends_on: !reset {}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    environment:
+      MIGRATION_URL: postgresql://signaliq_owner:${OWNER_PASSWORD:?run scripts/setup-local.ps1}@host.docker.internal:${DB_PORT:-5432}/signaliq
+  app:
+    <<: *host-runtime
+    healthcheck:
+      # A signed-out /api/me answers 401 only when both the API and database work.
+      test:
+        - CMD
+        - python
+        - -c
+        - |
+          import urllib.request, urllib.error, sys
+          try:
+              urllib.request.urlopen("http://127.0.0.1:3000/api/me", timeout=5)
+          except urllib.error.HTTPError as e:
+              sys.exit(0 if e.code == 401 else 1)
+          sys.exit(1)
+      interval: 30s
+      timeout: 8s
+      retries: 3
+      start_period: 20s
+  worker:
+    <<: *host-runtime
+    init: true
+    healthcheck:
+      # Beat queues this task every minute and the worker writes the heartbeat, so this covers both.
+      test: ["CMD", "python", "-c", "import sys; from jobs import cache; sys.exit(0 if cache.get('maintenance:last') else 1)"]
+      interval: 30s
+      timeout: 8s
+      retries: 3
+      start_period: 120s
+  scheduler:
+    <<: *host-runtime

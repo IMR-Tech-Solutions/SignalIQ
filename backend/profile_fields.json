@@ -1,0 +1,18 @@
+{
+ "Identity":["Legal name","Brand names","Tagline","Founding year","Registration details","Offices and addresses","Website","Social links","Contact block","Signatories"],
+ "About":["Short description","Medium description","Long description","Positioning","Differentiators","Supporting proof"],
+ "Services":["One-line description","Full description","Client problem","Deliverables","Methodology","Duration","Engagement models","Buyer industries","Company size","Buyer roles","Geographies","Qualifying questions","Exclusions","Project IDs","Keywords and synonyms","Owner"],
+ "Industries":["Industry","Sub-industries","Depth of experience"],
+ "Capabilities":["Panels","Field networks","Tools","Languages","Certifications","Memberships"],
+ "Proof":["Client","Client naming permission","Testimonial","Testimonial permission","Awards","Reported figures"],
+ "People":["Name","Position","Expertise","Biography"],
+ "Commercial rules":["Price guidance","Prohibited statements","Minimum engagement","Payment terms","Payment schedule"],
+ "Voice and tone":["Preferred words","Banned words","Sign-off style","Sample emails"],
+ "FAQs":["Question","Answer","Objection","Response"],
+ "Documents":["Document type","Title","Link","Notes"],
+ "Target segments":["Segment","Service focus","Decision makers","Notes"],
+ "Assets":["Type","Link","Industries","Topics","Geographies","Date"],
+ "Proposal templates":["Template","Instructions"],
+ "Method library":["Method","Approved wording","When to use"],
+ "Rate card":["Service ID","Fee band","Fee drivers"]
+}

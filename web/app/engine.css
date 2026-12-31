@@ -1,0 +1,262 @@
+.se {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.se .spread,
+.seActions,
+.seBack {
+  justify-content: space-between;
+}
+.seActions,
+.seActions > div,
+.seTypes > div,
+.seChoices,
+.seSub,
+.seLinks,
+.seCheck,
+.seTitle,
+.seScore {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.seActions {
+  margin-bottom: 20px;
+}
+.seActions select {
+  width: min(188px, 100%);
+  font-size: 14px;
+  height: 44px;
+}
+.seActions > div {
+  max-width: 100%;
+}
+.seList,
+.seTypes {
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 14px;
+}
+.seTypes {
+  padding: 18px 20px;
+}
+.seTypes .spread {
+  margin-bottom: 14px;
+}
+.seTypes button,
+.seLinks a,
+.seTitle:hover {
+  color: var(--teal);
+}
+.seTypes button[aria-pressed] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  font-size: 13px;
+  white-space: normal;
+  border-radius: 8px;
+  background: #f5f7fa;
+  border: 1px solid #d8e2ea;
+  color: #495f72;
+}
+.seTypes button[aria-pressed="true"] {
+  background: #e4f7f2;
+  border-color: #a3dbcd;
+  color: #00675d;
+}
+.se .seCheck {
+  display: flex;
+  margin: 0;
+  gap: 8px;
+  cursor: pointer;
+}
+.se input[type="checkbox"] {
+  flex-shrink: 0;
+  margin: 0;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--teal);
+}
+.seChoices {
+  margin-top: 12px;
+  gap: 14px;
+}
+.seList > .spread {
+  padding: 15px 21px;
+  min-height: 60px;
+}
+.seList article {
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  gap: 14px;
+  padding: 21px;
+  align-items: start;
+}
+.seList article:hover {
+  background: #f9fcfc;
+}
+.seList article > div:last-child {
+  display: grid;
+  gap: 11px;
+  justify-items: end;
+}
+.seList article > input {
+  margin-top: 3px !important;
+}
+.seList article time,
+.se small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.se .seTitle {
+  font-weight: 620;
+  letter-spacing: -0.02em;
+  text-align: left;
+  font-size: 17px;
+  white-space: normal;
+  line-height: 1.4;
+  margin: 7px 0;
+}
+.seTitle svg {
+  color: var(--teal);
+}
+.se .seLinks a {
+  display: inline-flex;
+  gap: 4px;
+  font-size: 13px;
+  white-space: normal;
+}
+.seTag {
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 5px 9px;
+  background: #edf2fa;
+  color: #405c80;
+}
+.seTag.High,
+.seTag.Pursue {
+  background: #def6ec;
+  color: #046348;
+}
+.seTag.Hold,
+.seTag.Medium,
+.seWarn {
+  background: #fff2d5;
+  color: #895100;
+}
+.seTag.Discard,
+.seTag.Low {
+  background: #feece9;
+  color: #993e39;
+}
+.se .panel,
+.seBack {
+  margin-bottom: 16px;
+}
+.seEvent h2 {
+  margin-top: 16px;
+}
+.se p,
+.se blockquote {
+  line-height: 1.55;
+  margin: 10px 0;
+  white-space: pre-line;
+}
+.se h2 {
+  font-size: 20px;
+}
+.se h3 {
+  font-size: 14px;
+  margin: 19px 0 4px;
+}
+.seReview {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.seReview > * {
+  min-width: 0;
+}
+.seReview .spread h2 {
+  margin: 0;
+}
+.seFact {
+  border-top: 1px solid var(--line);
+  margin: 16px 0;
+  padding-top: 14px;
+}
+.seFact b {
+  display: block;
+  margin: 7px 0;
+}
+.seWarn,
+.se blockquote {
+  padding: 12px 14px;
+  border-radius: 8px;
+}
+.se blockquote {
+  background: #f0f8f7;
+  color: #18564e;
+}
+.seScore {
+  gap: 20px;
+  margin: 24px 0;
+}
+.seScore strong {
+  font-size: 34px;
+  letter-spacing: -0.04em;
+  color: var(--teal);
+}
+.seScore small {
+  letter-spacing: 0;
+}
+@media (max-width: 1100px) {
+  .seReview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 680px) {
+  .se .panel,
+  .seList > .spread,
+  .seList article,
+  .seTypes {
+    padding: 15px;
+  }
+  .seList article {
+    grid-template-columns: 16px minmax(0, 1fr);
+    gap: 9px;
+  }
+  .seList article > div:last-child {
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .se .seTitle {
+    font-size: 16px;
+  }
+  .seActions select {
+    width: 152px;
+  }
+  .seActions > div {
+    gap: 6px;
+  }
+  .seActions .primary,
+  .seActions .secondary {
+    padding: 0 10px;
+  }
+  .seTypes > div {
+    gap: 6px;
+  }
+  .seSub {
+    gap: 5px;
+  }
+  .se .seTag {
+    white-space: normal;
+  }
+}

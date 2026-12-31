@@ -1,0 +1,270 @@
+.master .tabs,
+.master .tools,
+.master .spread,
+.master .endRow,
+.master .tabs button,
+.master .tools button,
+.master .secondary,
+.master a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.master .tabs {
+  border-bottom: 1px solid #d5dfe6;
+  margin-bottom: 24px;
+  overflow: auto;
+  gap: 24px;
+}
+.master .tabs button {
+  border-bottom: 3px solid transparent;
+  padding: 8px 0 13px;
+  color: var(--muted);
+  font-weight: 560;
+  font-size: 14px;
+}
+.master .tabs button[aria-pressed="true"] {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+.master .tabs span {
+  border-radius: 20px;
+  padding: 1px 7px;
+  background: #ffecc4;
+  color: #844900;
+}
+.master .tools,
+.master .spread,
+.master .endRow {
+  flex-wrap: wrap;
+}
+.master .tools {
+  margin: 16px 0;
+  font-size: 14px;
+  color: var(--teal);
+}
+.master .tools .field {
+  flex: 1;
+  min-width: 190px;
+  height: 44px;
+}
+.master .tools select {
+  width: auto;
+  max-width: 100%;
+  height: 38px;
+  color: var(--ink);
+  font-size: 14px;
+}
+.master .tools svg,
+.master .secondary svg {
+  width: 16px;
+}
+.master .primary,
+.master .secondary {
+  height: 44px;
+  font-size: 14px;
+  border-radius: 8px;
+  padding: 0 14px;
+  font-weight: 550;
+  justify-content: center;
+}
+.master .secondary {
+  background: white;
+  border: 1px solid #ccd8df;
+  color: var(--ink);
+}
+.master .secondary:hover,
+.master tr:hover td {
+  background: #f1faf9;
+}
+.master button:disabled {
+  opacity: 0.47;
+  cursor: default;
+}
+.master .tools .chip {
+  font-size: 13px;
+  background: #dcf2ef;
+  color: #15625c;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+.master .table td,
+.master .table th {
+  padding: 16px 13px;
+}
+.master .table td {
+  cursor: pointer;
+  max-width: 260px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.master td:first-child {
+  min-width: 175px;
+}
+.master td small {
+  margin-top: 4px;
+}
+.master td span {
+  white-space: nowrap;
+  display: inline-block;
+}
+.master .spread {
+  justify-content: space-between;
+}
+.master .endRow {
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 20px;
+}
+.master .pager {
+  margin-top: 12px;
+}
+.master .pager .endRow {
+  margin: 0;
+}
+.master .pager svg {
+  width: 18px;
+}
+.master .masterModal {
+  width: min(680px, 94vw);
+  max-height: 90svh;
+}
+.masterModal h2 {
+  max-width: 90%;
+  overflow-wrap: anywhere;
+}
+.master .formGrid,
+.master .pair,
+.master .rules {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+.master .wide {
+  grid-column: 1/-1;
+}
+.master textarea {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  border-radius: 9px;
+  min-height: 78px;
+  border: 1px solid #ced7e0;
+  padding: 12px;
+  font-weight: 400;
+}
+.master .empty {
+  text-align: center;
+  padding: 55px 26px;
+}
+.master .empty svg,
+.master .empty button {
+  margin: 0 auto 20px;
+  color: var(--teal);
+}
+.master .rules {
+  grid-template-columns: 1.25fr 1fr;
+  align-items: start;
+}
+.master .rules .primary {
+  margin-top: 18px;
+}
+.master .rules label {
+  display: block;
+  margin-bottom: 10px;
+}
+.master .review {
+  margin-bottom: 20px;
+}
+.master .review h3,
+.masterModal h3 {
+  font-weight: 600;
+  margin: 8px 0;
+}
+.master .review p {
+  margin: 6px 0;
+}
+.master a {
+  color: var(--teal);
+  font-weight: 550;
+  width: fit-content;
+  font-size: 14px;
+  margin: 6px 0;
+  word-break: break-all;
+}
+.master .pair section,
+.master .proof {
+  background: #f4f7fa;
+  border-radius: 8px;
+  padding: 18px;
+  overflow-wrap: anywhere;
+}
+.master .proof {
+  margin-top: 10px;
+}
+.master dl {
+  margin: 20px 0;
+  font-size: 14px;
+}
+.master dl > div {
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  border-bottom: 1px solid #edf1f5;
+  padding: 9px 0;
+  overflow-wrap: anywhere;
+  gap: 10px;
+}
+.master dt {
+  color: var(--muted);
+}
+.master input:read-only:not([type="date"]) {
+  background: #f2f6f9;
+}
+@media (max-width: 1050px) {
+  .master .rules {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 630px) {
+  .master .formGrid,
+  .master .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .master .tools .field {
+    flex-basis: 100%;
+  }
+  .master .secondary,
+  .master .primary {
+    font-size: 13px;
+    padding: 0 9px;
+    gap: 5px;
+  }
+  .master .tabs {
+    gap: 17px;
+  }
+  .master .tabs button {
+    gap: 5px;
+  }
+  .master .tools {
+    gap: 6px;
+  }
+  .master .masterModal {
+    padding: 16px;
+  }
+}
+
+.master .table table {
+  min-width: 760px;
+}
+.master .table td:first-child {
+  min-width: 210px;
+}
+.master .table td:nth-child(2), .master .table td:nth-child(3) {
+  min-width: 140px;
+}
+@media (max-width: 630px) {
+  .master .table td, .master .table th {
+    padding: 13px 10px;
+  }
+}

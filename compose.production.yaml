@@ -1,0 +1,65 @@
+# Public server: HTTPS gateway, app, worker, scheduler, Redis and PostgreSQL in containers.
+# scripts/deploy.sh loads this together with compose.yaml. DNS must point to the host.
+x-service: &service
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: {max-size: 10m, max-file: "5"}
+services:
+  app:
+    <<: *service
+    environment:
+      SECURE_COOKIE: "true"
+      MAIL_ORIGIN: https://${SIGNALIQ_DOMAIN:?Set SIGNALIQ_DOMAIN}
+    healthcheck:
+      # A signed-out /api/me answers 401 only when both the API and database work.
+      test:
+        - CMD
+        - python
+        - -c
+        - |
+          import urllib.request, urllib.error, sys
+          try:
+              urllib.request.urlopen("http://127.0.0.1:3000/api/me", timeout=5)
+          except urllib.error.HTTPError as e:
+              sys.exit(0 if e.code == 401 else 1)
+          sys.exit(1)
+      interval: 30s
+      timeout: 8s
+      retries: 3
+      start_period: 20s
+  scheduler:
+    <<: *service
+    environment:
+      MAIL_ORIGIN: https://${SIGNALIQ_DOMAIN:?Set SIGNALIQ_DOMAIN}
+  worker:
+    <<: *service
+    init: true
+    environment:
+      MAIL_ORIGIN: https://${SIGNALIQ_DOMAIN:?Set SIGNALIQ_DOMAIN}
+    healthcheck:
+      # Beat queues this task every minute and the worker writes the heartbeat, so this covers both.
+      test: ["CMD", "python", "-c", "import sys; from jobs import cache; sys.exit(0 if cache.get('maintenance:last') else 1)"]
+      interval: 30s
+      timeout: 8s
+      retries: 3
+      start_period: 120s
+  db:
+    <<: *service
+  redis:
+    <<: *service
+  gateway:
+    <<: *service
+    image: caddy:2-alpine
+    depends_on:
+      app: {condition: service_healthy}
+    ports: ["80:80", "443:443"]
+    environment:
+      SIGNALIQ_DOMAIN: ${SIGNALIQ_DOMAIN:?Set SIGNALIQ_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - tls:/data
+      - gateway_config:/config
+volumes:
+  tls:
+  gateway_config:

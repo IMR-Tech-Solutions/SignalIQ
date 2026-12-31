@@ -1,0 +1,284 @@
+.sl {
+  color: #192f49;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.sl fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.sl fieldset:disabled {
+  opacity: 0.68;
+}
+.sl h2 {
+  font-size: 26px;
+  font-weight: 720;
+  letter-spacing: -0.7px;
+}
+.sl h3 {
+  font-size: 17px;
+  font-weight: 650;
+  margin: 0 0 16px;
+}
+.sl h4,
+.sl summary {
+  font-weight: 630;
+  margin: 10px 0;
+}
+.sl p {
+  margin: 8px 0 16px;
+  white-space: pre-line;
+  color: #50647a;
+}
+.sl small,
+.slMetrics small {
+  display: block;
+  color: #60738b;
+  font-size: 12px;
+}
+.slHeading,
+.slTabs,
+.slBack,
+.sl .tick,
+.sl button.primary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.slHeading {
+  justify-content: space-between;
+  margin: 8px 0 16px;
+}
+.sl svg {
+  width: 17px;
+  height: 17px;
+}
+.sl .panel {
+  padding: 22px;
+  margin: 0 0 16px;
+  min-width: 0;
+}
+.slTabs {
+  margin: 16px 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #dbe3eb;
+}
+.slTabs button,
+.slTabs a,
+.slBack {
+  border-radius: 8px;
+  padding: 9px 13px;
+  color: #34516d;
+  font-weight: 600;
+}
+.slTabs button:hover,
+.slTabs a,
+.slBack:hover {
+  background: #e2ebf3;
+}
+.slTabs button[aria-pressed="true"] {
+  background: #0a6e66;
+  color: white;
+}
+.slGrid,
+.slEditor,
+.slMetrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 18px;
+  align-items: start;
+  margin-top: 15px;
+}
+.slEditor {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+}
+.slMetrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.slMetrics > div,
+.sl .slItem {
+  background: white;
+  border: 1px solid #dbe5ed;
+  border-radius: 12px;
+  padding: 18px;
+}
+.slMetrics strong {
+  display: block;
+  font-size: 23px;
+  letter-spacing: -0.7px;
+  margin-top: 8px;
+}
+.sl .slItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  width: 100%;
+  margin: 8px 0;
+}
+.slItem > span:not(.slTag) {
+  flex: 1;
+}
+.sl .slItem:hover {
+  border-color: #078278;
+}
+.slTag {
+  background: #e2f4ef;
+  color: #056256;
+  border-radius: 18px;
+  padding: 5px 10px;
+  font-size: 12px;
+}
+.sl label {
+  display: grid;
+  gap: 5px;
+  font-weight: 600;
+  font-size: 13px;
+}
+.sl input:not([type="checkbox"]),
+.sl select,
+.sl textarea {
+  display: block;
+  border: 1px solid #cbd8e2;
+  background: white;
+  min-width: 0;
+  width: 100%;
+  font-weight: 400;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+.sl textarea {
+  resize: vertical;
+  min-height: 66px;
+}
+.sl form {
+  margin: 16px 0;
+}
+.sl details {
+  margin: 10px 0;
+  padding: 8px 0;
+  border-top: 1px solid #e3eaf0;
+}
+.sl summary {
+  cursor: pointer;
+}
+.sl .tick {
+  margin: 12px 0;
+}
+.slTable {
+  overflow: auto;
+  background: white;
+  border-radius: 10px;
+}
+.sl table {
+  width: 100%;
+  text-align: left;
+  font-size: 13px;
+}
+.sl td,
+.sl th {
+  padding: 12px;
+  border-bottom: 1px solid #e3eaf0;
+  white-space: pre-line;
+  min-width: 82px;
+}
+.sl th {
+  background: #edf3f8;
+}
+.slFocus b {
+  float: right;
+}
+.slFocus progress {
+  display: block;
+  width: 100%;
+  height: 9px;
+  accent-color: #0b837b;
+  margin: 8px 0 18px;
+}
+.slEmpty {
+  padding: 26px;
+  color: #60738b;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+}
+.slNotice {
+  position: sticky;
+  top: 12px;
+  padding: 12px;
+  background: #dcf5e9;
+  color: #126043;
+  z-index: 3;
+  border-radius: 9px;
+}
+.slNotice.bad,
+.sl .late {
+  color: #a13428;
+  background: #ffebe5;
+}
+@media (max-width: 1020px) {
+  .slGrid,
+  .slEditor {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .slMetrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .sl .slItem {
+    flex-wrap: wrap;
+  }
+  .slItem > span:first-child {
+    min-width: 100%;
+  }
+  .sl .panel {
+    padding: 15px;
+  }
+  .slTabs {
+    gap: 2px;
+  }
+  .slTabs button {
+    padding: 8px;
+  }
+  .slMetrics strong {
+    font-size: 18px;
+  }
+}
+.slFocus progress {
+  -webkit-appearance: none;
+  appearance: none;
+  border: none;
+  background: #e7edf3;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.slFocus progress::-webkit-progress-bar {
+  background: #e7edf3;
+}
+.slFocus progress::-webkit-progress-value {
+  background: #17867d;
+  border-radius: 5px;
+}
+.slFocus progress::-moz-progress-bar {
+  background: #17867d;
+}
+.sl .late {
+  background: transparent;
+}
+.slEvidence .panel {
+  border-top: 3px solid #2084bc;
+}
+.slEvidence h4 {
+  margin-top: 22px;
+}

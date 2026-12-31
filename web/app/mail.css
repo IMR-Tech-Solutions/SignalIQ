@@ -1,0 +1,96 @@
+.mq .mqTabs,
+.mqLimits,
+.mqLimits span,
+.mqChoice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.mqTabs {
+  background: #e8eef3;
+  border-radius: 10px;
+  padding: 4px;
+}
+.mq .mqTabs button {
+  border-radius: 7px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.mqTabs button[aria-pressed="true"] {
+  color: #076858;
+  background: white;
+  box-shadow: 0 1px 3px #152d4026;
+}
+.mqLimits {
+  color: #405972;
+  gap: 12px 24px;
+  margin: 20px 0;
+  font-size: 13px;
+}
+.mqLimits svg {
+  color: #00796f;
+}
+.mqChoice {
+  width: 100%;
+  text-align: left;
+  justify-content: space-between;
+  border: 1px solid #d5e0e8;
+  padding: 14px 16px;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+.mqChoice[aria-pressed="true"],
+.mqChoice:hover {
+  border-color: #1b9286;
+  background: #effaf8;
+}
+.mqTrack {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 4px;
+  margin-top: 16px;
+}
+.mqTrack span {
+  color: #5b7087;
+  background: #eff3f7;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 0;
+  border-radius: 5px;
+}
+.mqTrack span.Sent {
+  color: #00655b;
+  background: #d9f6eb;
+}
+.mqTrack span.Cancelled {
+  text-decoration: line-through;
+}
+.mq .mqSearch {
+  max-width: 260px;
+}
+.mq fieldset {
+  min-width: 0;
+}
+.mq .drRow:last-child {
+  margin-bottom: 0;
+}
+.mq .drNote div {
+  white-space: pre-line;
+}
+@media (max-width: 580px) {
+  .mq .mqTabs {
+    gap: 2px;
+  }
+  .mq .mqTabs button {
+    padding: 7px;
+  }
+  .mq .mqTrack {
+    gap: 2px;
+  }
+  .mqTrack span {
+    font-size: 10px;
+  }
+}

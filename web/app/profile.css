@@ -1,0 +1,218 @@
+.pf .pfMetrics,
+.pfLayout {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0 24px;
+}
+.pfMetrics > div,
+.pfMenu,
+.pfQuote {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.pfMetrics strong {
+  display: block;
+  font-size: 26px;
+  margin-top: 6px;
+  letter-spacing: -0.04em;
+}
+.pfMetrics > div:first-child strong {
+  color: var(--teal);
+}
+.pfLayout {
+  grid-template-columns: minmax(225px, 30%) minmax(0, 1fr);
+  align-items: start;
+}
+.pfMenu {
+  padding: 8px;
+}
+.pfMenu button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 6px;
+  text-align: left;
+  width: 100%;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 560;
+}
+.pfMenu button[aria-pressed="true"],
+.pfMenu button:hover {
+  color: #08645c;
+  background: #e1f5f0;
+}
+.pfMenu progress {
+  height: 4px;
+  width: 100%;
+  accent-color: var(--teal);
+  grid-column: 1/-1;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.pfMenu progress::-webkit-progress-bar {
+  background: #e4eaf0;
+}
+.pfMenu progress::-webkit-progress-value {
+  background: var(--teal);
+}
+.pfLayout .tools {
+  margin: 0 0 16px;
+}
+.pfEmpty {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  color: var(--muted);
+  padding: 48px 16px;
+  text-align: center;
+}
+.pfQuote {
+  background: #f1f7f8;
+  margin: 14px 0;
+  overflow-wrap: anywhere;
+}
+.pf :is(section, small, b, p, span) {
+  overflow-wrap: anywhere;
+}
+.pf .typeActions {
+  margin-top: 12px;
+}
+.pf .typeActions .secondary {
+  margin: 0;
+}
+.pfMatch {
+  grid-template-columns: 1fr 1fr;
+}
+.pfMatch .panel,
+.pf .panel {
+  margin: 0;
+}
+.pf .panel label,
+.pf .panel small {
+  display: block;
+  margin: 14px 0;
+}
+.pf .panel .check {
+  display: flex;
+}
+.pf .panel .formGrid label {
+  margin: 0;
+}
+.pf .primary {
+  width: auto;
+}
+.pf .panel .primary {
+  margin-top: 16px;
+}
+.pfFacts p,
+.pfQuote p {
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+.pf .pfFacts div {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 14px;
+}
+.pf .typeTitle {
+  overflow-wrap: anywhere;
+}
+.pf select {
+  max-width: 100%;
+}
+.pf .panel {
+  min-width: 0;
+}
+.pf .kcBadge {
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .pf .pfMetrics {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .pfLayout {
+    grid-template-columns: 1fr;
+  }
+  .pfMenu {
+    max-height: 220px;
+    overflow: auto;
+  }
+  .pfMetrics > div {
+    padding: 12px;
+  }
+  .pf .tools {
+    gap: 12px;
+  }
+}
+.prClient {
+  color: #006a60;
+  font-weight: 600;
+}
+.projects .prResults section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+  margin-top: 10px;
+}
+.projects .prResults p {
+  margin: 5px 0;
+  font-size: 14px;
+}
+.prResults strong {
+  display: block;
+  text-align: right;
+  color: var(--teal);
+  font-size: 18px;
+}
+.prResults progress {
+  width: 88px;
+  accent-color: var(--teal);
+  height: 7px;
+  display: block;
+  margin-top: 5px;
+}
+.projects dialog .kcBadge {
+  margin-left: 8px;
+}
+.projects dialog .prPreview .kcBadge {
+  margin-left: 0;
+}
+.prPreview {
+  max-height: 46vh;
+  overflow: auto;
+}
+.prPreview > div {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.prPreview b {
+  display: block;
+  margin-bottom: 4px;
+  overflow-wrap: anywhere;
+}
+.projects .table td:first-child {
+  min-width: 220px;
+}
+.projects .prPreview p[role="alert"] {
+  margin: 3px 0;
+}
+.projects .masterModal a {
+  margin: 12px 0;
+  font-weight: 600;
+}
+.projects .panel .check {
+  display: flex;
+  align-items: flex-start;
+}
+.projects .panel .check input {
+  flex: none;
+  margin-top: 3px;
+}

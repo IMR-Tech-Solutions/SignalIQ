@@ -1,0 +1,9 @@
+{$SIGNALIQ_DOMAIN} {
+    encode zstd gzip
+    header {
+        Strict-Transport-Security "max-age=86400"
+        X-Frame-Options "DENY"
+        -Server
+    }
+    reverse_proxy app:3000
+}

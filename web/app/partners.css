@@ -1,0 +1,158 @@
+.pa .paBar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0;
+}
+.pa .paBar select,
+.pa .paBar input {
+  width: auto;
+  max-width: 100%;
+}
+.paFilter {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.paMetrics,
+.paBoard {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 18px 0;
+}
+.paMetrics > *,
+.pa .paCard {
+  background: white;
+  border: 1px solid #dae3ea;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  text-align: left;
+  color: #243951;
+  overflow-wrap: anywhere;
+}
+.paMetrics strong {
+  font-size: 24px;
+}
+.pa small,
+.paMetrics span {
+  color: #536881;
+  font-size: 12px;
+}
+.pa .paTabs button[aria-pressed="true"],
+.pa .paBar button[aria-pressed="true"] {
+  background: #116963;
+  color: white;
+}
+.paBoard {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.paBoard > div {
+  padding: 10px;
+  background: #edf2f6;
+  border-radius: 10px;
+  border-top: 3px solid #91a8bf;
+}
+.paBoard > div:nth-child(2) {
+  border-color: #789ce5;
+}
+.paBoard > div:nth-child(3) {
+  border-color: #af88cb;
+}
+.paBoard > div:nth-child(4) {
+  border-color: #da9943;
+}
+.paBoard > div:last-child {
+  border-color: #1e9586;
+}
+.paBoard h3 {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin: 5px 1px 16px;
+}
+.pa .paCard {
+  padding: 12px;
+  width: 100%;
+  margin-bottom: 10px;
+  line-height: 1.4;
+  font-size: 13px;
+}
+.pa .paCard:hover {
+  border-color: #14857e;
+}
+.pa .paCard svg {
+  width: 14px;
+  height: 14px;
+  vertical-align: middle;
+}
+.pa .late {
+  color: #ac3930;
+}
+.pa fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+@media (max-width: 1200px) {
+  .paBoard,
+  .paMetrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 650px) {
+  .paBoard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .paFilter {
+    max-width: 100%;
+  }
+  .paFilter input {
+    min-width: 0;
+  }
+}
+.pa .paTabs button,
+.pa .paBar button[aria-pressed] {
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.pa .paBar button[aria-pressed="false"]:hover {
+  background: #e2ebef;
+}
+.paBoard h3,
+.paBoard h4 {
+  margin: 7px 1px 14px;
+}
+.pa .paCard small {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.pa .paCard svg {
+  flex-shrink: 0;
+}
+.pa .paCard p {
+  margin: 4px 0;
+  font-size: 13px;
+}
+.pa .paMetrics > div {
+  display: block;
+}
+.paMetrics small {
+  display: block;
+  margin-bottom: 6px;
+}
+.paMetrics b {
+  font-size: 22px;
+}
+.pa .drRow select.paFilter {
+  width: 230px;
+  max-width: 100%;
+}

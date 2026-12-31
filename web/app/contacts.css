@@ -1,0 +1,138 @@
+.dc {
+  font-size: 14px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.dcHead,
+.dc h2,
+.dcBar,
+.dcControls,
+.dcBar > div,
+.dc button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.dcHead,
+.dcBar {
+  justify-content: space-between;
+}
+.dc .dcHead h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.dc h2 svg,
+.dcBar button,
+.dcControls > button:not(.primary, .secondary) {
+  color: var(--teal);
+}
+.dc small {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.dcSource {
+  display: block;
+}
+.dc .dcBar {
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+.dc article,
+.dcBar {
+  border-top: 1px solid var(--line);
+  padding: 16px 0 0;
+}
+.dc article {
+  margin-top: 14px;
+}
+.dc article p,
+.dc p {
+  margin: 6px 0;
+  line-height: 1.55;
+}
+.dcControls {
+  gap: 16px;
+}
+.dcControls:not(:empty) {
+  margin-top: 12px;
+}
+.dc .secondary {
+  height: 38px;
+  padding: 0 12px;
+}
+.dcTag {
+  display: inline-block;
+  border-radius: 6px;
+  background: #edf2fa;
+  color: #405c80;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 4px 8px;
+}
+.dcNote,
+.dcTag.good {
+  color: #006252;
+  background: #e1f7ef;
+}
+.dcTag.warn,
+.dcRisk {
+  color: #834908;
+  background: #fff4d8;
+}
+.dcForm {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  background: #f5f8fa;
+}
+.dcForm,
+.dcEmpty,
+.dcNote,
+.dcRisk {
+  padding: 15px;
+  border-radius: 10px;
+  margin: 12px 0;
+}
+.dc .dcNote {
+  margin-top: 12px;
+}
+.dcEmpty {
+  border: 1px dashed #cbd5e1;
+  color: var(--muted);
+}
+.dcForm .wide {
+  grid-column: 1/-1;
+}
+.dcForm label,
+.dcForm input,
+.dcForm select {
+  min-width: 0;
+  font-size: 14px;
+}
+.dcForm .seCheck {
+  display: flex;
+  gap: 5px;
+  margin: 0;
+}
+.dcForm input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--teal);
+}
+.dc button:disabled {
+  opacity: 0.5;
+}
+@media (max-width: 680px) {
+  .dcForm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dc .secondary {
+    font-size: 13px;
+  }
+  .dcHead > div {
+    min-width: 0;
+  }
+}

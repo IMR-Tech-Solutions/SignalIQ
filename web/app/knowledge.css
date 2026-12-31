@@ -1,0 +1,325 @@
+.kcSummary {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+.kcSummary button {
+  background: white;
+  text-align: left;
+  border: 1px solid #d9e3ea;
+  border-radius: 12px;
+  padding: 16px 18px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 550;
+}
+.kcSummary b {
+  display: block;
+  margin-top: 6px;
+  font-size: 26px;
+  font-weight: 630;
+  color: var(--ink);
+}
+.kcSummary button:first-child b {
+  color: var(--teal);
+}
+.kcSummary button:nth-child(2) b {
+  color: #b64229;
+}
+.kcSummary button:hover {
+  border-color: var(--teal);
+}
+.kc .kcAdd {
+  margin: 26px 0;
+}
+.kc input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--teal);
+  cursor: pointer;
+}
+.kc .check {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.kc .tabs button {
+  white-space: nowrap;
+}
+.kc .table td {
+  cursor: default;
+  font-size: 13px;
+}
+.kc .table td:has(input) {
+  min-width: 32px;
+  width: 32px;
+  padding-right: 0;
+}
+.kc .table td:has(.kcName) {
+  min-width: 170px;
+}
+.kc .table td small {
+  max-width: 290px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  line-height: 1.5;
+}
+.kc td button,
+.kcSuggestion,
+.kcBulk button,
+.kc a {
+  color: var(--teal);
+  font-weight: 590;
+  text-align: left;
+}
+.kc td button:hover,
+.kcSuggestion:hover,
+.kcBulk button:hover {
+  text-decoration: underline;
+}
+.kc td button:not(.kcName) {
+  white-space: nowrap;
+}
+.kc .kcName {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.kcBadge {
+  display: inline-block;
+  border-radius: 18px;
+  background: #ecf0f4;
+  color: #526679;
+  font-weight: 580;
+  font-size: 12px;
+  padding: 5px 10px;
+}
+.kcBadge:is(.Active, .Complete, .Ready, .Saved, .Checked) {
+  background: #dcf6ed;
+  color: #09654e;
+}
+.kcBadge:is(.Failing, .Failed, .Due) {
+  background: #ffe7e3;
+  color: #a33923;
+}
+.kcBadge.Manual {
+  background: #fff2d9;
+  color: #804606;
+}
+.kcBadge:is(.Queued, .Reading) {
+  background: #daeefe;
+  color: #195e8c;
+}
+.kcBulk {
+  padding: 10px 14px;
+  background: #dcf2ef;
+  border-radius: 10px;
+}
+.kc .kcBulk button {
+  margin-left: 10px;
+}
+.kcAlert {
+  border-radius: 10px;
+  background: #fff2dc;
+  color: #713b0a;
+  font-size: 14px;
+  padding: 12px 16px;
+  margin: 14px 0;
+  overflow-wrap: anywhere;
+}
+div.kcAlert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.kcAlert button {
+  margin-left: auto;
+}
+.kcAlert svg {
+  flex-shrink: 0;
+}
+.kc dialog :is(p, small, a, summary, button) {
+  overflow-wrap: anywhere;
+}
+.kc dialog :is(small, a, h3, details, label) {
+  display: block;
+  margin: 12px 0;
+}
+.kc dialog .formGrid label {
+  margin: 0;
+}
+.kc dialog .formGrid .check {
+  display: flex;
+}
+.kc summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 560;
+}
+.kc .kcSuggestion {
+  display: block;
+  margin: 10px 0;
+}
+.kc dialog details {
+  background: #f3f7f9;
+  padding: 12px;
+  border-radius: 8px;
+}
+.kc .kcText {
+  white-space: pre-wrap;
+  line-height: 1.65;
+}
+@media (max-width: 760px) {
+  .kcSummary {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .kcSummary button {
+    padding: 10px;
+    font-size: 12px;
+  }
+  .kcSummary b {
+    font-size: 20px;
+  }
+  .kc .kcAdd .field {
+    flex-basis: 100%;
+  }
+  .kc .tools .secondary,
+  .kc .tools .primary {
+    font-size: 13px;
+    padding: 0 9px;
+    gap: 6px;
+  }
+  .kc .tabs {
+    gap: 15px;
+  }
+}
+
+.master.kc .table td:first-child:has(input) {
+  min-width: 36px;
+  width: 36px;
+}
+.master.kc .table td:nth-child(2):has(.kcName) {
+  min-width: 180px;
+}
+.master.kc .table td:nth-child(3):has(.kcBadge) {
+  min-width: 100px;
+}
+.typeInfo,
+.typeInfo span,
+.typeActions,
+.typeTitle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.typeInfo {
+  color: #41576b;
+  font-size: 13px;
+  margin: 16px 0;
+  flex-wrap: wrap;
+}
+.typeInfo svg {
+  color: var(--teal);
+  flex-shrink: 0;
+}
+.typeList {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.typeList section {
+  padding: 20px 23px;
+}
+.typeList section + section {
+  border-top: 1px solid var(--line);
+}
+.typeTitle {
+  font-size: 17px;
+  letter-spacing: -0.02em;
+  font-weight: 650;
+  text-align: left;
+}
+.typeTitle span {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.typeTitle:hover,
+.typeActions button:hover {
+  text-decoration: underline;
+}
+.typeList p {
+  font-size: 14px;
+  margin: 6px 0;
+  color: #364f62;
+}
+.typeActions {
+  gap: 20px;
+  flex-wrap: wrap;
+  color: var(--teal);
+  font-size: 13px;
+  font-weight: 610;
+}
+.typeList .spread:last-child {
+  margin-top: 16px;
+}
+.typeList .check {
+  font-size: 13px;
+  font-weight: 530;
+  color: #445a70;
+  margin: 0;
+}
+.kcBadge.Draft {
+  background: #fff0ce;
+  color: #815200;
+}
+.typeField {
+  display: grid;
+  grid-template-columns: 1fr 115px 112px 26px;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+}
+.typeField input,
+.typeField select {
+  margin: 0;
+  min-width: 0;
+}
+.typeFeedback {
+  margin: 16px 0;
+  padding: 12px 15px;
+  border-radius: 8px;
+  background: #f2f7f8;
+}
+.typeFeedback summary {
+  font-weight: 600;
+  color: var(--teal);
+  cursor: pointer;
+}
+.typeFeedback form > * {
+  display: block;
+  margin: 12px 0;
+}
+.typeMatches .proof {
+  background: white;
+  padding: 10px 14px;
+  border-radius: 6px;
+}
+@media (max-width: 640px) {
+  .typeField {
+    grid-template-columns: 1fr 90px;
+  }
+  .typeActions {
+    gap: 12px;
+  }
+  .typeList section {
+    padding: 16px;
+  }
+  .typeInfo span {
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,14 @@
+.env*
+.venv/
+**/__pycache__/
+.pytest_cache/
+.ruff_cache/
+web/node_modules/
+web/.next/
+web/out/
+*.tsbuildinfo
+celerybeat-schedule*
+
+demo/
+.git/
+backups/

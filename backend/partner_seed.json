@@ -1,0 +1,275 @@
+{
+  "lanes": [
+    {
+      "id": "1",
+      "name": "Project feasibility",
+      "positioning": "Complement design, planning and consulting with market validation.",
+      "ask": "Discuss one live or upcoming investment project.",
+      "avoid": "Treating direct buyers as referral partners",
+      "active": 30,
+      "other": 45
+    },
+    {
+      "id": "2",
+      "name": "Commercial due diligence",
+      "positioning": "Complement financial, legal and transaction advisory with commercial research.",
+      "ask": "Explore referrals, white-label execution and joint assignments.",
+      "avoid": "Financial or legal due diligence",
+      "active": 30,
+      "other": 45
+    },
+    {
+      "id": "3",
+      "name": "Research and consulting",
+      "positioning": "Emphasise delivery capability, quality controls, turnaround time and coverage.",
+      "ask": "Explore recurring research collaboration.",
+      "avoid": "Low-margin interview-only work unless volume and economics justify it",
+      "active": 30,
+      "other": 45
+    }
+  ],
+  "categories": [
+    {
+      "id": "1",
+      "lane": "1",
+      "name": "Builders",
+      "roles": "Founder, MD",
+      "offer": "Project and location feasibility",
+      "models": "Referrals, White-label execution, Joint consulting",
+      "service": null,
+      "notes": null,
+      "check": "Confirm complementary services, Confirm client overlap"
+    },
+    {
+      "id": "2",
+      "lane": "1",
+      "name": "Architectural firms",
+      "roles": "Principal Architect",
+      "offer": "Demand and catchment assessment",
+      "models": "Referrals, White-label execution, Joint consulting",
+      "service": null,
+      "notes": null,
+      "check": "Confirm complementary services, Confirm client overlap"
+    },
+    {
+      "id": "3",
+      "lane": "1",
+      "name": "Real estate consultancies",
+      "roles": "Advisory Head, Founder",
+      "offer": "Location and competition assessment",
+      "models": "Referrals, White-label execution, Joint consulting",
+      "service": null,
+      "notes": null,
+      "check": "Confirm complementary services, Confirm client overlap"
+    },
+    {
+      "id": "4",
+      "lane": "1",
+      "name": "Engineering consultancies",
+      "roles": "MD, Project Director",
+      "offer": "Industrial project feasibility",
+      "models": "Referrals, White-label execution, Joint consulting",
+      "service": null,
+      "notes": null,
+      "check": "Confirm complementary services, Confirm client overlap"
+    },
+    {
+      "id": "5",
+      "lane": "1",
+      "name": "Retail expansion consultants",
+      "roles": "Expansion Head, Founder",
+      "offer": "Store location and market potential",
+      "models": "Referrals, White-label execution, Joint consulting",
+      "service": null,
+      "notes": null,
+      "check": "Confirm complementary services, Confirm client overlap"
+    },
+    {
+      "id": "6",
+      "lane": "1",
+      "name": "Franchise management consultants",
+      "roles": "Consulting Director, Founder",
+      "offer": "Franchise location viability",
+      "models": "Referrals, White-label execution, Joint consulting",
+      "service": null,
+      "notes": null,
+      "check": "Confirm complementary services, Confirm client overlap"
+    },
+    {
+      "id": "7",
+      "lane": "2",
+      "name": "CA firms",
+      "roles": "Advisory, Managing Partner",
+      "offer": "Commercial due diligence",
+      "models": "Referrals, White-label execution, Joint consulting",
+      "service": null,
+      "notes": null,
+      "check": "Confirm complementary services, Confirm client overlap"
+    },
+    {
+      "id": "8",
+      "lane": "2",
+      "name": "M&A advisory firms",
+      "roles": "Deal Advisory Head",
+      "offer": "Acquisition market assessment",
+      "models": "Referrals, White-label execution, Joint consulting",
+      "service": null,
+      "notes": null,
+      "check": "Confirm complementary services, Confirm client overlap"
+    },
+    {
+      "id": "9",
+      "lane": "2",
+      "name": "Boutique investment banks",
+      "roles": "MD, Vice President",
+      "offer": "Market attractiveness",
+      "models": "Referrals, White-label execution, Joint consulting",
+      "service": null,
+      "notes": null,
+      "check": "Confirm complementary services, Confirm client overlap"
+    },
+    {
+      "id": "10",
+      "lane": "2",
+      "name": "Private equity firms",
+      "roles": "Investment Director",
+      "offer": "Pre-investment market validation",
+      "models": "Referrals, White-label execution, Joint consulting",
+      "service": null,
+      "notes": null,
+      "check": "Confirm complementary services, Confirm client overlap"
+    },
+    {
+      "id": "11",
+      "lane": "2",
+      "name": "Venture capital firms",
+      "roles": "Investment Partner",
+      "offer": "Market opportunity assessment",
+      "models": "Referrals, White-label execution, Joint consulting",
+      "service": null,
+      "notes": null,
+      "check": "Confirm complementary services, Confirm client overlap"
+    },
+    {
+      "id": "12",
+      "lane": "2",
+      "name": "Business valuation firms",
+      "roles": "Managing Partner",
+      "offer": "Market and competitive intelligence",
+      "models": "Referrals, White-label execution, Joint consulting",
+      "service": null,
+      "notes": null,
+      "check": "Confirm complementary services, Confirm client overlap"
+    },
+    {
+      "id": "13",
+      "lane": "2",
+      "name": "Corporate finance consultancies",
+      "roles": "Transaction Advisory Head",
+      "offer": "Commercial risk assessment",
+      "models": "Referrals, White-label execution, Joint consulting",
+      "service": null,
+      "notes": null,
+      "check": "Confirm complementary services, Confirm client overlap"
+    },
+    {
+      "id": "14",
+      "lane": "2",
+      "name": "Business acquisition brokers",
+      "roles": "Founder, Director",
+      "offer": "Target company market assessment",
+      "models": "Referrals, White-label execution, Joint consulting",
+      "service": null,
+      "notes": null,
+      "check": "Confirm complementary services, Confirm client overlap"
+    },
+    {
+      "id": "15",
+      "lane": "3",
+      "name": "Management consulting firms",
+      "roles": "Managing Partner",
+      "offer": "Market intelligence and research support",
+      "models": "Referrals, White-label execution, Joint consulting",
+      "service": null,
+      "notes": null,
+      "check": "Confirm complementary services, Confirm client overlap"
+    },
+    {
+      "id": "16",
+      "lane": "3",
+      "name": "Market research companies",
+      "roles": "Research Director",
+      "offer": "White-label primary research",
+      "models": "Referrals, White-label execution, Joint consulting",
+      "service": null,
+      "notes": null,
+      "check": "Confirm complementary services, Confirm client overlap"
+    },
+    {
+      "id": "17",
+      "lane": "3",
+      "name": "Boutique strategy consulting firms",
+      "roles": "Consulting Partner",
+      "offer": "Customized market assessments",
+      "models": "Referrals, White-label execution, Joint consulting",
+      "service": null,
+      "notes": null,
+      "check": "Confirm complementary services, Confirm client overlap"
+    },
+    {
+      "id": "18",
+      "lane": "3",
+      "name": "Healthcare research companies",
+      "roles": "Research Director",
+      "offer": "Healthcare primary research",
+      "models": "Referrals, White-label execution, Joint consulting",
+      "service": null,
+      "notes": null,
+      "check": "Confirm complementary services, Confirm client overlap"
+    },
+    {
+      "id": "19",
+      "lane": "3",
+      "name": "B2B research companies",
+      "roles": "Research Operations Head",
+      "offer": "B2B surveys and expert interviews",
+      "models": "Referrals, White-label execution, Joint consulting",
+      "service": null,
+      "notes": null,
+      "check": "Confirm complementary services, Confirm client overlap"
+    },
+    {
+      "id": "20",
+      "lane": "3",
+      "name": "Survey panel companies",
+      "roles": "Operations, Partnerships Head",
+      "offer": "Fieldwork and survey execution",
+      "models": "Referrals, White-label execution, Joint consulting",
+      "service": null,
+      "notes": null,
+      "check": "Confirm complementary services, Confirm client overlap"
+    }
+  ],
+  "campaigns": [
+    {
+      "id": "India",
+      "name": "India",
+      "places": "Pune, Mumbai, Delhi NCR, Bengaluru, Hyderabad, Ahmedabad",
+      "identify": 25,
+      "approach": 25,
+      "meet": 2,
+      "upper": 3,
+      "active": 5
+    },
+    {
+      "id": "International",
+      "name": "International",
+      "places": "USA, UK, GCC",
+      "identify": 0,
+      "approach": 0,
+      "meet": 0,
+      "upper": 0,
+      "active": 0
+    }
+  ]
+}
