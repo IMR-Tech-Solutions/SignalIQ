@@ -1,0 +1,61 @@
+# Runs on every push: the integration tests, the lint rules and the web build.
+# The tests use the same Compose command that README.md documents, so a green
+# run here means the same thing as a green run on a developer's machine.
+# No repository secrets are needed: setup.py writes throwaway credentials and
+# every outside provider is simulated by the tests.
+name: Checks
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Integration tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Write throwaway credentials
+        run: python3 setup.py
+      - name: Run the tests
+        run: docker compose --profile test run --build --rm test
+      - name: Show service logs
+        if: failure()
+        run: docker compose --profile test logs --no-color --tail=200
+      - name: Remove the services and their data
+        if: always()
+        run: docker compose --profile test down --volumes
+
+  lint:
+    name: Python lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the rules in ruff.toml
+        run: pipx run --spec ruff==0.17.8 ruff check .
+
+  web:
+    name: Web build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: web
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build

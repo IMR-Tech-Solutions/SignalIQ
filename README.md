@@ -49,6 +49,7 @@ The web container serves the exported Next.js client and the FastAPI routes on o
 - Server sessions last 12 hours. Only token hashes are stored. The API requires a custom header on mutations and does not enable cross-origin access. Login attempts are throttled per email. Password and access changes revoke prior sessions.
 - Audit triggers record the actor, timestamp, old and new state, operation and reason, omitting password and token hashes. The runtime role cannot edit the audit table. The audit viewer belongs to Stage 12.
 - To run the integration tests after startup use `docker compose --profile test run --build --rm test`. Use a dedicated local cluster. Tests create a temporary database, verify repeat migrations, session expiry, role restrictions, audit redaction and cross-workspace isolation, then drop their temporary database. They use a separate Redis database.
+- Every push to GitHub runs three checks from `.github/workflows/checks.yml`: the integration tests with the command above, `ruff check .` and the web build. They need no repository secrets. Merge a branch only when all three pass. Tests that generate a draft call `generate` in `tests/test_drafts.py`, which waits out the one-request-a-second drafting limit.
 - Settings entries marked Planned have no credentials or connections. Further sales modules, dashboards and audit views follow the specification's later stages.
 
 ## Stage 2 · Master database
