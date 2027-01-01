@@ -97,6 +97,7 @@ def test_growth(isolated, monkeypatch):  # noqa: F811
 
     import discovery
     import outreach
+    import test_drafts
     import test_mail
     from db import audit
     from test_discovery import decision
@@ -110,7 +111,7 @@ def test_growth(isolated, monkeypatch):  # noqa: F811
     url = "/api/discovery/" + sid
     decision(m, url, m.get(url).json()["rows"][0], "select")
     path2 = "/api/drafts/" + sid
-    draft = post(m, path2 + "/generate", {"version": 0})
+    draft = test_drafts.generate(m, path2)
     assert len(draft["content"]["steps"]) == 2
     approved = post(
         m, path2 + "/approve", {"version": 1, "content": draft["content"], "day": -1}

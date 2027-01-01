@@ -1,5 +1,6 @@
 import json
 import os
+import time
 from datetime import date
 from uuid import uuid4
 
@@ -34,6 +35,14 @@ def sample(subject):
             ]
         ],
     }
+
+
+def generate(client, path):
+    # Drafting allows one model request a second in each workspace. Wait that
+    # second out, as test_discovery does for lookups, so that the suite passes
+    # on a machine fast enough to reach the next request inside the window.
+    time.sleep(1.05)
+    return post(client, path + "/generate", {"version": 0})
 
 
 def fake(url, headers, request):
@@ -132,7 +141,7 @@ def test_sequence(team, monkeypatch):
     assert m.get("/api/drafts/settings").status_code == 403
     assert "Sealed" not in e.get(p + "/projects").text
     assert "Secret" not in e.get(p + "/projects").text
-    x = post(e, p + "/generate", {"version": 0})
+    x = generate(e, p)
     assert x["model"] == "openai-fixture" and all(i["ok"] for i in x["checks"]), x
     c = x["content"]
     c["question"] = "We doubled revenue by 120%."
@@ -182,7 +191,7 @@ def test_sequence(team, monkeypatch):
 def test_individual(team, monkeypatch):
     a, m, e, _ = team
     p, _ = setup(team, monkeypatch, "Copper", True)
-    x = post(e, p + "/generate", {"version": 0})
+    x = generate(e, p)
     assert x["model"] == "claude-fixture"
     d = {"version": 1, "content": x["content"], "day": -1}
     assert e.post(p + "/approve", json=d).status_code == 409
@@ -207,7 +216,7 @@ def test_individual(team, monkeypatch):
 def test_discard_and_stale(team, monkeypatch):
     a, m, e, _ = team
     p, who = setup(team, monkeypatch, "Silver")
-    x = post(e, p + "/generate", {"version": 0})
+    x = generate(e, p)
     assert m.post(p + "/discard", json={"version": 1}).status_code == 409
     post(a, "/api/master/contacts", {**who, "status": "Opted out"})
     assert not e.get(p).json()["content"]
@@ -234,7 +243,7 @@ def test_failure_keeps_usage(team, monkeypatch):
     a, m, e, _ = team
     p, _ = setup(team, monkeypatch, "Magenta")
     monkeypatch.setattr(llm, "send", lambda *_: {"error": "failed"})
-    assert "error" in post(e, p + "/generate", {"version": 0})
+    assert "error" in generate(e, p)
     assert not e.get(p).json()["content"]
     with connection() as db:
         imr(db)

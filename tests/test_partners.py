@@ -115,7 +115,7 @@ def test_partner_path(isolated, monkeypatch):  # noqa:F811
     x = e.get(dp).json()
     assert not x["blockers"], x
     assert not any(r["label"] == "Demo" for r in e.get(dp + "/projects").json()["rows"])
-    x = post(e, dp + "/generate", {"version": 0})
+    x = test_drafts.generate(e, dp)
     leaked = {**x["content"], "question": "Could we discuss Secret?"}
     assert (
         e.post(
@@ -178,7 +178,7 @@ def test_partner_path(isolated, monkeypatch):  # noqa:F811
     discovery = "/api/discovery/" + touch
     decision(e, discovery, e.get(discovery).json()["rows"][0], "select")
     draft = "/api/drafts/" + touch
-    x = post(e, draft + "/generate", {"version": 0})
+    x = test_drafts.generate(e, draft)
     assert not x["content"]["steps"]
     post(e, draft + "/approve", {"content": x["content"], "version": 1, "day": -1})
     post(e, "/api/mail/queue", test_mail.request(e))

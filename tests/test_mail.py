@@ -67,7 +67,7 @@ def connect(e):
 def approve(people, monkeypatch, name, each=False):
     a, m, e, svc = people
     path, who = drafting.setup(people, monkeypatch, name, each)
-    x = post(e, path + "/generate", {"version": 0})
+    x = drafting.generate(e, path)
     x = post(
         e,
         path + "/approve",
