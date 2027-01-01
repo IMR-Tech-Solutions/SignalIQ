@@ -6,6 +6,7 @@ from test_sales import setup_sales
 
 
 def test_operations(isolated, monkeypatch):  # noqa: F811
+    monkeypatch.setenv("PROVIDER_ENCRYPTION_KEY", "s" * 64)
     a, m, e, svc, cid = setup_sales(isolated)
     for (
         tab
